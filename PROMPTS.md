@@ -151,4 +151,21 @@ described only as a general pattern.
 
 ---
 
+## Entry 008 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+explain me the holistic view of our solution with respect to all the facts found through the research and how are we exactly solving that issue
+```
+
+**Result:** Presented one end-to-end narrative tying the researched facts (metric
+definitions, censoring, ROP/safety stock, AOG priority, cannibalization, ERP
+reservations, outbox/concurrency) to each concrete mechanism in the design: the
+stock ledger + reservation transfer, the donor policy, AT_RISK/expedite/backorder
+priority, metric views, and PR dedup — traced step-by-step through the 02:15 M05
+event and measured against each stakeholder's pain point.
+
+---
+
 <!-- Append new entries below this line. -->
