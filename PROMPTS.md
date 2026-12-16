@@ -168,4 +168,21 @@ event and measured against each stakeholder's pain point.
 
 ---
 
+## Entry 009 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+ok start writing the design ,assumptions and decisions file only one correction for reorder point calculation	use available, not on_hand
+```
+
+**Result:** Created `DESIGN.md`, `ASSUMPTIONS.md` and `DECISIONS.md`. Applied the
+correction: the replenishment trigger is `available <= reorder_point` (with a
+single ACTIVE PR acting as the on-order suppression), not `on_hand <= reorder_point`.
+Recorded the correction as decision D-11 with the superseded rule and a regression
+test (AC-09). Also re-derived the M09 donor choice as a lead-time-independent
+dominance argument (truth table over three lead-time regimes).
+
+---
+
 <!-- Append new entries below this line. -->
