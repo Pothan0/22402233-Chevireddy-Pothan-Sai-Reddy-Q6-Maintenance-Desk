@@ -198,7 +198,9 @@ keep the document writes compact and high level as mentioned according to the ru
 condensed `ASSUMPTIONS.md` to a short risk table, and restructured `DECISIONS.md`
 into the mandated summary ("What works / What partly works / What I did not do"),
 compact ADRs ("Decision / Alternatives / Why / Revisit if") and a
-"Where the AI was wrong and how I caught it" section.
+"Where the AI was wrong and how I caught it" section. Renumbering: the ROP
+decision is now D-06 and the compact design no longer carries AC ids, so the
+D-11 / AC-09 references in entry 009 are superseded.
 
 ---
 
