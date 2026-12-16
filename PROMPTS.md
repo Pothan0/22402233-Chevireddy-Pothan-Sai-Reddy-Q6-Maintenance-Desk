@@ -251,4 +251,24 @@ acceptance tests, README run steps, and the document reconciliation.
 
 ---
 
+## Entry 014 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+give me a short typed document explaining your 
+design choices, trade-offs, and where the AI tool helped or misled you. based on the project
+```
+
+**Result:** Created `REFLECTION.md` from the project's own records
+(`DESIGN.md`, `DECISIONS.md`, `ASSUMPTIONS.md`, `PROMPTS.md`, schema/domain
+code and tests): five design choices (reservation-transfer preemption with
+the M09 lead-time dominance proof, append-only ledgers, database invariants,
+`available`-basis minimum-restore PRs, censored metrics with `n`), a
+trade-offs table, and the AI's help vs errors (reorder basis, MTTR endpoint,
+impossible regression test, incomplete donor proof, PDF extraction garbling,
+overlong first draft and overstated progress reports). No test-suite pass
+claim is made in the document: repeated local runs of the (still-evolving,
+untracked) test suite gave inconsistent results.
+
 <!-- Append new entries below this line. -->

@@ -11,17 +11,19 @@
 - Metric numbers are reproducible from the sample: MTTR 3h07m30s (n=2), wrench 2h45m, MTBF M05 84h (n=1), open age shown separately.
 - Stock invariants are structural (`CHECK reserved ≤ on_hand`, partial unique indexes), not UI checks.
 - One PR per low-stock episode is a database invariant; the concurrency race loses at the index.
+- A runnable prototype ships with the documents: standard-library HTTP server + SQLite + vanilla JS UI, PIN roles, append-only ledgers, and 23 acceptance tests (`README.md` has exact steps).
 
 **What partly works**
 
 - Compensation for the donor PM is designed but unprovable: without lead times, AT_RISK can say "at risk" and "decide by", not "recoverable by Friday".
 - PR quantity is minimum-restore (`ROP − available + 1`), not economic — no EOQ, order-up-to level or service level exists in the data.
 - Notification delivery is in-app only; the outbox and idempotency are ready, the email transport is not built.
+- Preemption approval is one manager flag on the issue action; there is no separate approval inbox or multi-step audit queue.
 
 **What I did not do**
 
-- The application itself — per the brief, design and assumptions are committed before any code.
-- Email/SMS, approval screens beyond one approver action, EOQ/forecasting, multi-site, charts, supplier management, financial postings.
+- Email/SMS delivery, EOQ/forecasting, multi-site tenancy, charts, supplier management, financial postings, a production identity provider.
+- Automated action when `decide_by` passes: the flag escalates visually but does not reschedule a PM by itself.
 
 ---
 
@@ -48,7 +50,7 @@
 **Revisit if:** the reconciliation view ever shows drift — that is a bug, not a reason to change the model.
 
 ### D-04 — Donor policy: eligibility, then a deterministic ranking
-**Decision:** breakdowns may preempt PM reservations only; requester tier ≤ donor tier (else approver); rank by already-infeasible PM → same-asset PM → kit stays complete → lower tier → greatest slack → later due date → approver.
+**Decision:** breakdowns may preempt PM reservations only; requester tier ≤ donor tier (else approver); rank by PM that can still recover → same-asset PM → kit stays complete → lower tier → greatest slack → later due date → approver.
 **Alternatives:** first-come-first-served by reservation age; approval on every preemption; round-robin.
 **Why:** the same state must always produce the same donor, with a displayable reason. FCFS ignores criticality and runway.
 **Revisit if:** A-02 fails (partial kits allowed) — rule "kit stays complete" changes the answer.
@@ -108,5 +110,5 @@
 1. **Reorder basis.** The first `DESIGN.md` draft compared `on_hand` with the reorder point. Wrong: `on_hand` includes units already promised to PMs, so a crib can look healthy while free stock is zero. Caught by the reviewer's correction and by Mohan's wording, "whenever **free stock** drops at or below reorder_point". Fixed to `available`, with a regression test (`on_hand 5 / reserved 3 / ROP 4` must raise a PR).
 2. **MTTR end point.** The first answer filtered MTTR to `status = CLOSED`. The brief's lifecycle defines `RESOLVED` as the machine being operational and `CLOSED` as administrative, so a slow close would have inflated repair time. Corrected to `resolved_at IS NOT NULL`.
 3. **An impossible regression test.** The ROP test originally asked for `on_hand ≤ ROP` but `available > ROP` — impossible, since `available = on_hand − reserved ≤ on_hand`. Caught while testing the test; rewritten to the case that actually distinguishes the two rules.
-4. **The donor proof was incomplete.** The first justification for M09 was "more runway": right direction, but it did not answer "what if lead time is 40h?" The three-regime table shows M09 dominates for *every* lead time, which is a proof rather than an intuition.
+4. **The donor proof was incomplete — twice.** The first justification for M09 was "more runway": right direction, but it did not answer "what if lead time is 40h?" The three-regime table shows M09 dominates for *every* lead time, which is a proof rather than an intuition. The first implementation then ranked *already-infeasible* PMs first ("donating adds no new harm"). The lead-time test at 40h caught it choosing M01: M01 cannot recover before its PM anyway, so donating to it loses a PM, while M09 can still recover. Fixed to feasible-first; M09 wins every regime again.
 5. **Document length.** The first design draft ran to ~600 lines against a **1–2 page** rule in the brief. Caught by review; cut to about two pages, with the rationale kept here.

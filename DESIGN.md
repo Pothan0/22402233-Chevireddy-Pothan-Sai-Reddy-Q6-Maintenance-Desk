@@ -38,13 +38,13 @@ Seed instant **2026-11-10 02:15 IST**; `available = on_hand − reserved` (verif
 
 **Invariants, enforced by the database:** `on_hand ≥ 0`, `reserved ≥ 0`, `reserved ≤ on_hand`; `reserved` equals the sum of ACTIVE reservations; one ACTIVE reservation per (spare, WO), one ACTIVE PR per spare, one open breakdown WO per asset. Events and movements are append-only; `status` is a projection of the last event, and imported rows with unknown transition times are flagged, not guessed.
 
-**Tables:** `work_orders`, `wo_events`, `reservations`, `stock_movements`, `spares`, `pm_plans`, `purchase_requisitions`, `notifications_outbox`.
+**Tables:** `work_orders`, `wo_events`, `reservations`, `stock_movements`, `spares`, `pm_plans`, `purchase_requisitions`, `preemptions`, `notifications_outbox`, `users`, `sessions`, `app_state`.
 
 ---
 
 ## 3. Q1/Q2 — the 02:15 emergency
 
-**Eligibility:** breakdowns only, against **PM** reservations, requester tier ≤ donor tier (else approver), same-asset PM allowed. **Ranking:** already-infeasible PM → same-asset PM → kit stays complete → lower tier → greatest slack (`pm_due − now − lead_time`) → later due date → approver.
+**Eligibility:** breakdowns only, against **PM** reservations, requester tier ≤ donor tier (else approver), same-asset PM allowed. **Ranking:** PM that can still recover → same-asset PM → kit stays complete → lower tier → greatest slack (`pm_due − now − lead_time`) → later due date → approver.
 
 **One transaction:** try free stock (`UPDATE ... WHERE on_hand − reserved ≥ qty`); else rank donors and show the reason; `PREEMPT` (donor → `PREEMPTED`, requester → `ACTIVE`, donor PM → `AT_RISK` + `decide_by`); `ISSUE_RESERVED` (`on_hand −1`, `reserved −1`); idempotent expedite with `allocate_first_to = donor`; outbox rows for Priya, Mohan and the manager.
 
