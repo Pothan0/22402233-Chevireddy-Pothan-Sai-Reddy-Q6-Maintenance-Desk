@@ -185,4 +185,21 @@ dominance argument (truth table over three lead-time regimes).
 
 ---
 
+## Entry 010 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+keep the document writes compact and high level as mentioned according to the rules
+```
+
+**Result:** Checked §A of the brief: `DESIGN.md` is capped at 1–2 pages and
+`DECISIONS.md` has a required structure. Rewrote `DESIGN.md` to ~2 pages,
+condensed `ASSUMPTIONS.md` to a short risk table, and restructured `DECISIONS.md`
+into the mandated summary ("What works / What partly works / What I did not do"),
+compact ADRs ("Decision / Alternatives / Why / Revisit if") and a
+"Where the AI was wrong and how I caught it" section.
+
+---
+
 <!-- Append new entries below this line. -->
