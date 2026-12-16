@@ -204,4 +204,38 @@ D-11 / AC-09 references in entry 009 are superseded.
 
 ---
 
+## Entry 011 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+ok lets start the build thorughly based on the plan generated , remember this is a prototype so keep everything robust , build according to the agreed architecture
+```
+
+**Result:** Began the prototype build from the agreed design: Python 3.13
+standard library HTTP server + SQLite (WAL, `BEGIN IMMEDIATE`), a domain layer
+(stock operations, reservations, preemption, WO events, requisitions), a donor
+policy layer, metric views, seed of the brief's data, a vanilla JS UI, and an
+acceptance suite. No third-party dependencies; target run command `python app.py`.
+Implementation was still in progress when the next prompt arrived.
+
+---
+
+## Entry 012 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+whats the progress push current code and continue towards the build also we have to wrap up fast
+```
+
+**Result:** Reported that only the design documents were committed; pushed the
+pending prompt log, then completed the prototype in one pass: SQLite schema and
+seed, transaction-safe domain operations, donor policy, metrics, JSON API, PIN
+login, vanilla JS desk UI, and a `unittest` acceptance suite. Updated the README
+with exact run steps and refreshed `DECISIONS.md` / `ASSUMPTIONS.md` where the
+build exposed corrections (PM materialisation horizon, closure timestamp).
+
+---
+
 <!-- Append new entries below this line. -->
