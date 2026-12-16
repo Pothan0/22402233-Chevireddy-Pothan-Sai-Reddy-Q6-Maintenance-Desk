@@ -115,4 +115,40 @@ retrospective numbers.
 
 ---
 
+## Entry 007 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+How do you handle Arun's 2 AM emergency breakdown on M05 needing SP-BRG-6205 when on_hand = 3, reserved = 3, and 
+available = 0?
+ Which reserved PM should lose its bearing if emergency preemption is allowed (M01's PM tomorrow vs. M09's PM in 2 days),
+and how do you notify Priya and Mohan atomically?
+ How do you compute MTTR and MTBF accurately when WO-399 is a Planned PM and WO-401 is still OPEN 
+(WAITING_FOR_PARTS)?
+ How do you prevent duplicate Purchase Requisition alerts when two technicians consume the last two filters concurrently
+
+
+
+so how do you suggest we plan on solving the problem and the conflict also research how does the industry prevents /mitigates this problems from happening and report 
+
+my initial views on how we solve this
+Allow emergency consumption by overriding one PM reservation
+M09 should lose its bearing coz its due it on nov 12
+mttr for only wo 398 and 400
+maintain only one active PR per spare item, more of a concurrency problem
+```
+
+**Result:** Evaluated each of the four initial views, proposed a reservation-transfer
+preemption policy (M09 as donor, driven by replenishment runway rather than date
+alone), a transaction + outbox design for atomic notifications, explicit
+MTTR/MTBF definitions with sample calculations, and a unique-index/atomic-update
+approach to PR deduplication. Added an industry-practice report based on direct
+reference sources (MTBF/MTTR, AOG, cannibalization, spare-part management,
+reorder point/safety stock, ISO 55000, transactional outbox). Web search was
+returning HTTP 402, so vendor-specific CMMS/ERP behavior was not verified and was
+described only as a general pattern.
+
+---
+
 <!-- Append new entries below this line. -->
