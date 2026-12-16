@@ -230,11 +230,24 @@ whats the progress push current code and continue towards the build also we have
 ```
 
 **Result:** Reported that only the design documents were committed; pushed the
-pending prompt log, then completed the prototype in one pass: SQLite schema and
-seed, transaction-safe domain operations, donor policy, metrics, JSON API, PIN
-login, vanilla JS desk UI, and a `unittest` acceptance suite. Updated the README
-with exact run steps and refreshed `DECISIONS.md` / `ASSUMPTIONS.md` where the
-build exposed corrections (PM materialisation horizon, closure timestamp).
+pending prompt log. Began the prototype: SQLite schema and seed,
+transaction-safe domain operations, donor policy, metrics, JSON API, PIN login,
+and the vanilla JS desk UI. The test suite and README were still outstanding at
+the next prompt; corrected this entry so it does not overstate what was done.
+
+---
+
+## Entry 013 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+push the current code and resume
+```
+
+**Result:** Committed the schema, seed and domain layer, then the HTTP server
+and web UI, and pushed to `origin/main`. Resumed with the remaining build:
+acceptance tests, README run steps, and the document reconciliation.
 
 ---
 

@@ -8,7 +8,7 @@ Only things the brief does **not** state. Each is falsifiable: what breaks if it
 |---|---|---|
 | **A-01** | Review instant = **2026-11-10 02:15 IST** (WO-401 report). All "hours away" figures start here. | Slack shifts; the donor *ordering* does not (due dates are a constant 22h apart). Priya. |
 | **A-02** | A PM needs its **full kit**; partial kits cannot start. | Donor rule "kit stays complete" changes; M01 could donate and still run. Priya — biggest policy assumption. |
-| **A-03** | Every reservation belongs to a work order; PM WOs are materialised 72h before the due date. | The M09 reservation (51h45m out) would have no holder. Priya / Mohan. |
+| **A-03** | Every reservation belongs to a work order; PM WOs are materialised **7 days** before the due date. | The M05 PM reservation (5 days out) would have no holder. A 72h horizon is too short for the sample; the exact horizon is Priya's / Mohan's call. |
 | **A-04** | One site, one crib, one LAN host; SQLite (WAL) is sufficient. | Row-lock reasoning changes; a cluster needs explicit `FOR UPDATE`. Prakash. |
 | **A-05** | "Available" means `on_hand − reserved`. | Verified on all four rows (3−3=0, 2−1=1, 6−1=5, 1−0=1). Already confirmed. |
 | **A-06** | Seed counts and reservations are accurate, including the overdue M07 PM's filter. | Invariants are enforced on fiction. Mohan needs a physical count. |
@@ -27,6 +27,7 @@ Only things the brief does **not** state. Each is falsifiable: what breaks if it
 | **A-19** | One open breakdown WO per asset; a repeat call is a note on the existing WO. | Duplicate reports need merging and poison MTBF. Priya. |
 | **A-20** | Night preemption of a Tier-1 breakdown against a **PM** reservation is pre-authorised, with next-day audit; cross-tier grabs and "no safe donor" need the approver. | If everything needs approval, the 2 AM flow blocks — the failure the brief describes. Plant Manager must sign. |
 | **A-21** | Outbox delivery is at-least-once; duplicate alerts are acceptable if the feed de-duplicates. | Exactly-once needs a broker; out of scope for one host. Prakash. |
+| **A-22** | The brief gives no separate closure timestamp for historical WOs; the seed uses `resolved_at` as the CLOSED event time for WO-398/399/400. | If closure really happened later, event order is still right but "time to close" is understated. Priya. |
 
 **Deliberately not assumed:** a lead time (would be invented); `on_hand` as the replenishment basis (hides reservations); a finish time for WO-401 (censored, not zero); permission to skip a PM (AT_RISK forces a decision); statistical sufficiency of four work orders (publish `n`, label provisional).
 

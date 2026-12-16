@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit-2 Maintenance Desk</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <div class="login-card">
+      <div class="brand-mark large">U2</div>
+      <h1>Maintenance Desk</h1>
+      <p class="muted">Unit-2 · spares, work orders and reliability in one ledger</p>
+      <div id="login-users" class="login-users"></div>
+      <form id="login-form" autocomplete="off">
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" inputmode="numeric" maxlength="8" placeholder="4-digit PIN" required>
+        <button type="submit" class="primary">Sign in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p class="hint">Demo PINs: Priya 1111 · Mohan 2222 · Arun 3333</p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">U2</span>
+        <div><strong>Maintenance Desk</strong><span>Unit-2</span></div>
+      </div>
+      <nav id="nav" class="nav" aria-label="Sections"></nav>
+      <div class="top-right">
+        <div class="clock-box">
+          <span id="clock" class="clock">—</span>
+          <span class="clock-label">scenario clock</span>
+        </div>
+        <button id="advance-1h" class="ghost hidden" title="Advance the scenario clock by one hour">+1h</button>
+        <button id="advance-8h" class="ghost hidden" title="Advance the scenario clock by eight hours">+8h</button>
+        <div id="user-chip" class="user-chip"></div>
+        <button id="logout" class="ghost">Sign out</button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
