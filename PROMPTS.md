@@ -99,4 +99,20 @@ used instead of the literal `prompt.md`.
 
 ---
 
+## Entry 006 — 2026-12-16
+
+**Raw prompt:**
+
+```text
+are priyas metrics necessary are they top prioirty explain the stakes
+```
+
+**Result:** Argued that the metrics themselves are not top priority, but the
+event/transition data that makes them computable is; separated Priya's asks into
+structural requirements (timestamps, WO typing, part linkage) vs deferrable
+reporting (MTTR/MTBF averages), and ranked the real-time AT_RISK flag above the
+retrospective numbers.
+
+---
+
 <!-- Append new entries below this line. -->
