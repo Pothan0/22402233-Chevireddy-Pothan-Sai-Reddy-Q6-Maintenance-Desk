@@ -79,14 +79,25 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _body(self) -> dict:
+    def _read_body(self) -> None:
+        """Buffer the whole POST body before routing.
+
+        Without this, a request rejected early (401/403/404) leaves its body in
+        the keep-alive stream and the next request line is parsed as "{}GET ...".
+        """
         raw_length = self.headers.get("Content-Length")
-        length = int(raw_length) if raw_length else 0
-        if length > MAX_BODY:
+        try:
+            length = int(raw_length) if raw_length else 0
+        except ValueError as exc:
+            raise domain.DomainError("Invalid Content-Length") from exc
+        if length < 0 or length > MAX_BODY:
             raise domain.DomainError("Request body is too large")
-        if length and "application/json" not in (self.headers.get("Content-Type") or ""):
+        self._raw_body = self.rfile.read(length) if length else b""
+
+    def _body(self) -> dict:
+        if "application/json" not in (self.headers.get("Content-Type") or ""):
             raise domain.DomainError("Content-Type must be application/json")
-        raw = self.rfile.read(length) if length else b"{}"
+        raw = getattr(self, "_raw_body", b"")
         try:
             value = json.loads(raw.decode("utf-8") or "{}")
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -157,6 +168,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _safe(self, method: str) -> None:
         try:
+            if method == "POST":
+                self._read_body()
             self._dispatch(method)
         except domain.DomainError as exc:
             self._send_json(

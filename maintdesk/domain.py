@@ -512,7 +512,7 @@ def find_donor(
     blocked = [c for c in candidates if c["requires_approval"] and not approver]
     eligible.sort(
         key=lambda c: (
-            0 if c["infeasible"] else 1,
+            0 if not c["infeasible"] else 1,   # a PM that can still recover absorbs the hit
             0 if c["same_asset"] else 1,
             0 if c["keeps_kit"] else 1,
             -c["asset_tier"],          # Tier-2 is the less critical donor
